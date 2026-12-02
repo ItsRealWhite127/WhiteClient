@@ -12,27 +12,16 @@ public class WhiteGUI extends Screen {
     @Override
     protected void init() {
         int x = this.width / 2 - 100;
-        int y = this.height / 2 - 60;
+        int y = this.height / 2 - 100;
 
-        this.addDrawableChild(ButtonWidget.builder(Text.literal("Hitbox: " + (WhiteClient.hitboxHack ? "ON" : "OFF")), b -> {
-            WhiteClient.hitboxHack = !WhiteClient.hitboxHack;
-            b.setMessage(Text.literal("Hitbox: " + (WhiteClient.hitboxHack ? "ON" : "OFF")));
-        }).dimensions(x, y, 200, 20).build());
-
-        this.addDrawableChild(ButtonWidget.builder(Text.literal("KillAura: " + (WhiteClient.killAura ? "ON" : "OFF")), b -> {
-            WhiteClient.killAura = !WhiteClient.killAura;
-            b.setMessage(Text.literal("KillAura: " + (WhiteClient.killAura ? "ON" : "OFF")));
-        }).dimensions(x, y + 25, 200, 20).build());
-
-        this.addDrawableChild(ButtonWidget.builder(Text.literal("AutoClicker: " + (WhiteClient.autoClicker ? "ON" : "OFF")), b -> {
-            WhiteClient.autoClicker = !WhiteClient.autoClicker;
-            b.setMessage(Text.literal("AutoClicker: " + (WhiteClient.autoClicker ? "ON" : "OFF")));
-        }).dimensions(x, y + 50, 200, 20).build());
-
-        this.addDrawableChild(ButtonWidget.builder(Text.literal("AutoSprint: " + (WhiteClient.autoSprint ? "ON" : "OFF")), b -> {
-            WhiteClient.autoSprint = !WhiteClient.autoSprint;
-            b.setMessage(Text.literal("AutoSprint: " + (WhiteClient.autoSprint ? "ON" : "OFF")));
-        }).dimensions(x, y + 75, 200, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(Text.literal("Hitbox: " + (WhiteClient.hitboxHack ? "ON" : "OFF")), b -> { WhiteClient.hitboxHack = !WhiteClient.hitboxHack; b.setMessage(Text.literal("Hitbox: " + (WhiteClient.hitboxHack ? "ON" : "OFF"))); }).dimensions(x, y, 200, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(Text.literal("KillAura: " + (WhiteClient.killAura ? "ON" : "OFF")), b -> { WhiteClient.killAura = !WhiteClient.killAura; b.setMessage(Text.literal("KillAura: " + (WhiteClient.killAura ? "ON" : "OFF"))); }).dimensions(x, y + 25, 200, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(Text.literal("AutoClicker: " + (WhiteClient.autoClicker ? "ON" : "OFF")), b -> { WhiteClient.autoClicker = !WhiteClient.autoClicker; b.setMessage(Text.literal("AutoClicker: " + (WhiteClient.autoClicker ? "ON" : "OFF"))); }).dimensions(x, y + 50, 200, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(Text.literal("AutoSprint: " + (WhiteClient.autoSprint ? "ON" : "OFF")), b -> { WhiteClient.autoSprint = !WhiteClient.autoSprint; b.setMessage(Text.literal("AutoSprint: " + (WhiteClient.autoSprint ? "ON" : "OFF"))); }).dimensions(x, y + 75, 200, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(Text.literal("Speed: " + (WhiteClient.speedHack ? "ON" : "OFF")), b -> { WhiteClient.speedHack = !WhiteClient.speedHack; b.setMessage(Text.literal("Speed: " + (WhiteClient.speedHack ? "ON" : "OFF"))); }).dimensions(x, y + 100, 200, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(Text.literal("Fly: " + (WhiteClient.flyHack ? "ON" : "OFF")), b -> { WhiteClient.flyHack = !WhiteClient.flyHack; b.setMessage(Text.literal("Fly: " + (WhiteClient.flyHack ? "ON" : "OFF"))); }).dimensions(x, y + 125, 200, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(Text.literal("NoFall: " + (WhiteClient.noFall ? "ON" : "OFF")), b -> { WhiteClient.noFall = !WhiteClient.noFall; b.setMessage(Text.literal("NoFall: " + (WhiteClient.noFall ? "ON" : "OFF"))); }).dimensions(x, y + 150, 200, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(Text.literal("ESP: " + (WhiteClient.esp ? "ON" : "OFF")), b -> { WhiteClient.esp = !WhiteClient.esp; b.setMessage(Text.literal("ESP: " + (WhiteClient.esp ? "ON" : "OFF"))); }).dimensions(x, y + 175, 200, 20).build());
     }
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
