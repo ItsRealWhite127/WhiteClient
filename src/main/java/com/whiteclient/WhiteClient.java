@@ -41,7 +41,7 @@ public class WhiteClient implements ClientModInitializer {
                     }
                 }
                 if (autoClicker && client.options.attackKey.isPressed()) {
-                    client.interactionManager.attackEntity(client.player, client.crosshairTarget instanceof Entity ? (Entity)client.crosshairTarget : client.player);
+                    if (client.crosshairTarget instanceof net.minecraft.entity.EntityHitResult) { client.interactionManager.attackEntity(client.player, ((net.minecraft.entity.EntityHitResult)client.crosshairTarget).getEntity()); }
                 }
                 if (autoSprint && client.player.isOnGround() && client.player.forwardSpeed > 0) {
                     client.player.setSprinting(true);
