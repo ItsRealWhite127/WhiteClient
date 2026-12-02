@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"whiteclient","version":"1.0.0","name":"White Client","description":"Clean white hacked client.","authors":["Dotbhai"],"environment":"client","entrypoints":{"client":["com.whiteclient.WhiteClient"]},"mixins":["whiteclient.mixins.json"]}
