@@ -2,7 +2,7 @@
   "required": true,
   "package": "com.whiteclient.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["EntityMixin"],
+  "client": ["EntityMixin", "PlayerEntityMixin"],
   "injectors": {
     "defaultRequire": 1
   }

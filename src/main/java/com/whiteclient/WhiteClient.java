@@ -7,6 +7,8 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Items;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
 import org.lwjgl.glfw.GLFW;
@@ -22,6 +24,10 @@ public class WhiteClient implements ClientModInitializer {
     public static boolean flyHack = false;
     public static boolean noFall = false;
     public static boolean esp = false;
+    public static boolean reachHack = false;
+    public static boolean autoTotem = false;
+    public static boolean espPlayer = false;
+    public static boolean criticals = false;
 
     @Override
     public void onInitializeClient() {
@@ -36,7 +42,7 @@ public class WhiteClient implements ClientModInitializer {
                 if (killAura) {
                     for (Entity entity : client.world.getEntities()) {
                         if (entity instanceof LivingEntity && entity != client.player && entity.isAlive()) {
-                            if (client.player.distanceTo(entity) <= 3.0f) {
+                            if (client.player.distanceTo(entity) <= 3.0f + (reachHack ? 2.0f : 0)) {
                                 client.interactionManager.attackEntity(client.player, entity);
                                 client.player.swingHand(Hand.MAIN_HAND);
                                 break;
@@ -52,10 +58,8 @@ public class WhiteClient implements ClientModInitializer {
                 if (autoSprint && client.player.isOnGround() && client.player.forwardSpeed > 0) {
                     client.player.setSprinting(true);
                 }
-                if (speedHack) {
-                    if (client.player.isOnGround()) {
-                        client.player.setVelocity(client.player.getVelocity().x * 1.3, client.player.getVelocity().y, client.player.getVelocity().z * 1.3);
-                    }
+                if (speedHack && client.player.isOnGround()) {
+                    client.player.setVelocity(client.player.getVelocity().x * 1.3, client.player.getVelocity().y, client.player.getVelocity().z * 1.3);
                 }
                 if (flyHack) {
                     client.player.setVelocity(client.player.getVelocity().x, 0.5, client.player.getVelocity().z);
@@ -63,6 +67,17 @@ public class WhiteClient implements ClientModInitializer {
                 }
                 if (noFall) {
                     client.player.fallDistance = 0;
+                }
+                if (autoTotem) {
+                    for (int i = 0; i < 9; i++) {
+                        if (client.player.getInventory().getStack(i).getItem() == Items.TOTEM_OF_UNDYING) {
+                            client.player.getInventory().selectedSlot = i;
+                            break;
+                        }
+                    }
+                }
+                if (criticals && client.player.isOnGround() && client.options.jumpKey.isPressed()) {
+                    client.player.addVelocity(0, 0.1, 0);
                 }
             }
         });
