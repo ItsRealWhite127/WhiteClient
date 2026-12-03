@@ -15,6 +15,7 @@ import org.lwjgl.glfw.GLFW;
 import com.whiteclient.gui.WhiteGUI;
 
 public class WhiteClient implements ClientModInitializer {
+    // تهيئة الموديولات
     public static KeyBinding openGui;
     public static boolean hitboxHack = false;
     public static boolean killAura = false;
@@ -62,6 +63,7 @@ import org.lwjgl.glfw.GLFW;
 import com.whiteclient.gui.WhiteGUI;
 
 public class WhiteClient implements ClientModInitializer {
+    // تهيئة الموديولات
     public static KeyBinding openGui;
     public static boolean hitboxHack = false;
     public static boolean killAura = false;
