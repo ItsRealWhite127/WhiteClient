@@ -5,4 +5,12 @@ pluginManagement {
     }
 }
 
+dependencyResolutionManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        maven { url = 'https://repo.maven.apache.org/maven2/' }
+    }
+}
+
 rootProject.name = "WhiteClient"
